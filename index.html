@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Подбери направление обучения по своим интересам и любимым предметам."
+    />
+    <title>Профиль — подбор специальности</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Профиль — главная">
+        <span class="brand-mark">п.</span>
+        <span>профиль</span>
+      </a>
+      <span class="topbar-note">Навигатор для абитуриента</span>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-copy">
+          <span class="eyebrow"><span class="eyebrow-dot"></span> ТВОЙ СЛЕДУЮЩИЙ ШАГ</span>
+          <h1>Выбери направление,<br />которое <span>тебе подходит.</span></h1>
+          <p>
+            Ответь на пару вопросов о своих интересах — и узнай, какие
+            специальности могут тебе подойти.
+          </p>
+          <div class="hero-meta">
+            <span class="meta-icon">✳</span>
+            <span>Займёт около 2 минут</span>
+            <span class="meta-divider"></span>
+            <span>Без регистрации</span>
+          </div>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="art-orbit orbit-one"></div>
+          <div class="art-orbit orbit-two"></div>
+          <div class="art-card art-card-top"><span>интересы</span><b>↗</b></div>
+          <div class="art-center"><span>твой</span><strong>путь</strong><i>✳</i></div>
+          <div class="art-card art-card-bottom"><span>возможности</span><b>✦</b></div>
+          <span class="art-spark spark-one">✳</span>
+          <span class="art-spark spark-two">·</span>
+        </div>
+      </section>
+
+      <section class="quiz-section" id="quiz">
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow section-eyebrow">ПОДБОР СПЕЦИАЛЬНОСТИ</span>
+            <h2>Давай познакомимся</h2>
+            <p>Выбери всё, что тебе интересно. Здесь нет неправильных ответов.</p>
+          </div>
+          <div class="progress-wrap">
+            <span id="progress-label">Шаг 1 из 4</span>
+            <div class="progress-track"><div class="progress-fill" id="progress-fill" style="width: 25%"></div></div>
+          </div>
+        </div>
+
+        <form id="quiz-form">
+          <fieldset class="question-block">
+            <legend><span class="question-number">01</span> Чем тебе нравится заниматься?</legend>
+            <p class="question-hint">Можно выбрать несколько вариантов</p>
+            <div class="option-grid">
+              <label class="option-card">
+                <input type="checkbox" name="interests" value="tech" />
+                <span class="option-icon icon-lilac">⌘</span>
+                <span class="option-text"><strong>Разбираться в технологиях</strong><small>Компьютеры, приложения, гаджеты</small></span>
+                <span class="checkmark"></span>
+              </label>
+              <label class="option-card">
+                <input type="checkbox" name="interests" value="people" />
+                <span class="option-icon icon-peach">♡</span>
+                <span class="option-text"><strong>Помогать и общаться</strong><small>Поддерживать людей, работать в команде</small></span>
+                <span class="checkmark"></span>
+              </label>
+              <label class="option-card">
+                <input type="checkbox" name="interests" value="creative" />
+                <span class="option-icon icon-yellow">✳</span>
+                <span class="option-text"><strong>Придумывать новое</strong><small>Дизайн, идеи, фото и видео</small></span>
+                <span class="checkmark"></span>
+              </label>
+              <label class="option-card">
+                <input type="checkbox" name="interests" value="business" />
+                <span class="option-icon icon-green">↗</span>
+                <span class="option-text"><strong>Организовывать дела</strong><small>Планировать проекты и принимать решения</small></span>
+                <span class="checkmark"></span>
+              </label>
+              <label class="option-card">
+                <input type="checkbox" name="interests" value="science" />
+                <span class="option-icon icon-blue">⌕</span>
+                <span class="option-text"><strong>Исследовать и искать ответы</strong><small>Проводить опыты, замечать закономерности</small></span>
+                <span class="checkmark"></span>
+              </label>
+              <label class="option-card">
+                <input type="checkbox" name="interests" value="nature" />
+                <span class="option-icon icon-mint">❋</span>
+                <span class="option-text"><strong>Изучать природу и мир</strong><small>Животные, растения, окружающая среда</small></span>
+                <span class="checkmark"></span>
+              </label>
+            </div>
+          </fieldset>
+
+          <fieldset class="question-block subject-block">
+            <legend><span class="question-number">02</span> Какие предметы тебе ближе?</legend>
+            <p class="question-hint">Выбери те, которые нравятся или хорошо получаются</p>
+            <div class="subject-list">
+              <label class="subject-chip"><input type="checkbox" name="subjects" value="math" /><span>Математика</span></label>
+              <label class="subject-chip"><input type="checkbox" name="subjects" value="informatics" /><span>Информатика</span></label>
+              <label class="subject-chip"><input type="checkbox" name="subjects" value="biology" /><span>Биология</span></label>
+              <label class="subject-chip"><input type="checkbox" name="subjects" value="physics" /><span>Физика</span></label>
+              <label class="subject-chip"><input type="checkbox" name="subjects" value="language" /><span>Русский и литература</span></label>
+              <label class="subject-chip"><input type="checkbox" name="subjects" value="social" /><span>Обществознание</span></label>
+              <label class="subject-chip"><input type="checkbox" name="subjects" value="art" /><span>Искусство</span></label>
+              <label class="subject-chip"><input type="checkbox" name="subjects" value="chemistry" /><span>Химия</span></label>
+            </div>
+          </fieldset>
+
+          <fieldset class="question-block">
+            <legend><span class="question-number">03</span> Какие рабочие задачи тебе интересны?</legend>
+            <p class="question-hint">Представь обычный рабочий день и выбери подходящие варианты</p>
+            <div class="option-grid">
+              <label class="option-card">
+                <input type="checkbox" name="tasks" value="build" />
+                <span class="option-icon icon-lilac">⌘</span>
+                <span class="option-text"><strong>Создавать сайты и приложения</strong><small>Продумывать логику и писать код</small></span>
+                <span class="checkmark"></span>
+              </label>
+              <label class="option-card">
+                <input type="checkbox" name="tasks" value="visual" />
+                <span class="option-icon icon-yellow">✳</span>
+                <span class="option-text"><strong>Придумывать внешний вид</strong><small>Делать макеты, иллюстрации и интерфейсы</small></span>
+                <span class="checkmark"></span>
+              </label>
+              <label class="option-card">
+                <input type="checkbox" name="tasks" value="analyze" />
+                <span class="option-icon icon-blue">⌕</span>
+                <span class="option-text"><strong>Находить закономерности</strong><small>Работать с цифрами, фактами и данными</small></span>
+                <span class="checkmark"></span>
+              </label>
+              <label class="option-card">
+                <input type="checkbox" name="tasks" value="teach" />
+                <span class="option-icon icon-peach">♡</span>
+                <span class="option-text"><strong>Объяснять и обучать</strong><small>Делиться знаниями и помогать разобраться</small></span>
+                <span class="checkmark"></span>
+              </label>
+              <label class="option-card">
+                <input type="checkbox" name="tasks" value="organize" />
+                <span class="option-icon icon-green">↗</span>
+                <span class="option-text"><strong>Организовывать работу</strong><small>Ставить цели, планировать и договариваться</small></span>
+                <span class="checkmark"></span>
+              </label>
+              <label class="option-card">
+                <input type="checkbox" name="tasks" value="research" />
+                <span class="option-icon icon-mint">❋</span>
+                <span class="option-text"><strong>Проводить исследования</strong><small>Ставить вопросы, опыты и проверять гипотезы</small></span>
+                <span class="checkmark"></span>
+              </label>
+            </div>
+          </fieldset>
+
+          <fieldset class="question-block">
+            <legend><span class="question-number">04</span> В каком формате тебе комфортнее работать?</legend>
+            <p class="question-hint">Выбери один вариант, который ближе всего</p>
+            <div class="workstyle-list">
+              <label class="workstyle-card">
+                <input type="radio" name="workstyle" value="focus" />
+                <span class="radio-dot"></span>
+                <span><strong>Самостоятельно и сосредоточенно</strong><small>Мне нравится самому погружаться в задачу</small></span>
+              </label>
+              <label class="workstyle-card">
+                <input type="radio" name="workstyle" value="team" />
+                <span class="radio-dot"></span>
+                <span><strong>В команде и в общении</strong><small>Мне важно обсуждать идеи и быть среди людей</small></span>
+              </label>
+              <label class="workstyle-card">
+                <input type="radio" name="workstyle" value="mix" />
+                <span class="radio-dot"></span>
+                <span><strong>По-разному, в зависимости от задачи</strong><small>Мне подходит сочетание общения и самостоятельной работы</small></span>
+              </label>
+            </div>
+          </fieldset>
+
+          <div class="form-footer">
+            <span class="form-note"><span>✦</span> Выбирай то, что действительно тебе интересно</span>
+            <div class="quiz-controls">
+              <button class="secondary-button" id="back-button" type="button" hidden>← Назад</button>
+              <button class="primary-button" id="next-button" type="submit">Дальше <span>→</span></button>
+            </div>
+          </div>
+        </form>
+
+        <section class="results" id="results" aria-live="polite" hidden>
+          <div class="results-heading">
+            <span class="eyebrow section-eyebrow">ТВОИ РЕЗУЛЬТАТЫ</span>
+          <h2>Вот какие профессии могут подойти</h2>
+            <p>Сопоставили интересы, любимые предметы, задачи и предпочтительный формат работы.</p>
+          </div>
+          <div class="result-grid" id="result-grid"></div>
+          <div class="results-footer">
+            <p><strong>Важно:</strong> это ориентир для размышления. Узнай больше о программах обучения и поговори с теми, кто уже учится по этим направлениям.</p>
+            <button class="secondary-button" type="button" id="restart-button">← Изменить ответы</button>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <a class="brand footer-brand" href="#"><span class="brand-mark">п.</span><span>профиль</span></a>
+      <span>Небольшой шаг к большому выбору.</span>
+      <span>Учебный проект · 2026</span>
+    </footer>
+    <script src="app.js"></script>
+  </body>
+</html>
