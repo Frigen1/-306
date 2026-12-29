@@ -264,3 +264,14 @@ body {
   .quiz-controls { width: 100%; }
   .quiz-controls button { flex: 1; }
 }
+
+.result-explanation {
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.55;
+}
+.result-explanation strong { color: var(--ink); }
+.result-explanation ul { margin: 5px 0 0; padding-left: 15px; }
+.result-explanation li + li { margin-top: 3px; }

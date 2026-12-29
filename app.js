@@ -124,12 +124,16 @@ const professions = [
 const form = document.querySelector('#quiz-form');
 const results = document.querySelector('#results');
 const resultGrid = document.querySelector('#result-grid');
+const clarificationForm = document.querySelector('#clarification-form');
+const resultsTitle = document.querySelector('#results-title');
+const resultsDescription = document.querySelector('#results-description');
 const progressLabel = document.querySelector('#progress-label');
 const progressFill = document.querySelector('#progress-fill');
 const steps = [...form.querySelectorAll('.question-block')];
 const backButton = document.querySelector('#back-button');
 const nextButton = document.querySelector('#next-button');
 let activeStep = 0;
+let baseAnswers = null;
 const subjectNames = {
   math: 'Математика',
   informatics: 'Информатика',
@@ -140,17 +144,39 @@ const subjectNames = {
   art: 'Искусство',
   chemistry: 'Химия',
 };
+const interestNames = {
+  tech: 'технологии',
+  people: 'работа с людьми',
+  creative: 'творчество',
+  business: 'организация',
+  science: 'исследования',
+  nature: 'природа',
+};
+const taskNames = {
+  build: 'создание и разработка',
+  visual: 'дизайн',
+  analyze: 'анализ',
+  teach: 'объяснение и помощь',
+  organize: 'организация',
+  research: 'исследования',
+};
+const workstyleNames = {
+  focus: 'самостоятельная работа',
+  team: 'работа в команде',
+  mix: 'сочетание самостоятельной работы и общения',
+};
 
 function getSelected(name) {
   return [...form.querySelectorAll(`input[name="${name}"]:checked`)].map((input) => input.value);
 }
 
-function rankProfessions(answers) {
+function rankProfessions(answers, clarification = null) {
   const possibleScore =
     answers.interests.length * 2 +
     answers.subjects.length +
     answers.tasks.length * 3 +
-    answers.workstyles.length * 2;
+    answers.workstyles.length * 2 +
+    (clarification ? 7 : 0);
 
   return professions
     .map((profession) => {
@@ -158,8 +184,21 @@ function rankProfessions(answers) {
       const subjectMatches = profession.subjects.filter((value) => answers.subjects.includes(value)).length;
       const taskMatches = profession.tasks.filter((value) => answers.tasks.includes(value)).length;
       const styleMatches = profession.workstyles.filter((value) => answers.workstyles.includes(value)).length;
-      const score = interestMatches * 2 + subjectMatches + taskMatches * 3 + styleMatches * 2;
-      return { ...profession, score, matches: interestMatches + subjectMatches + taskMatches + styleMatches };
+      const clarificationTaskMatch = clarification && profession.tasks.includes(clarification.task) ? 4 : 0;
+      const clarificationStyleMatch = clarification && profession.workstyles.includes(clarification.workstyle) ? 3 : 0;
+      const score =
+        interestMatches * 2 +
+        subjectMatches +
+        taskMatches * 3 +
+        styleMatches * 2 +
+        clarificationTaskMatch +
+        clarificationStyleMatch;
+      return {
+        ...profession,
+        score,
+        matches: interestMatches + subjectMatches + taskMatches + styleMatches +
+          Number(clarificationTaskMatch > 0) + Number(clarificationStyleMatch > 0),
+      };
     })
     .sort((a, b) => b.score - a.score || b.matches - a.matches || a.name.localeCompare(b.name, 'ru'))
     .slice(0, 3)
@@ -169,11 +208,32 @@ function rankProfessions(answers) {
     }));
 }
 
-function renderResults(matches, selectedSubjects) {
+function renderResults(matches, answers, clarification = null) {
   resultGrid.innerHTML = matches.map((item) => {
-    const matchedLabels = selectedSubjects
-      .filter((subject) => item.subjects.includes(subject))
-      .map((subject) => subjectNames[subject]);
+    const reasons = [];
+    const matchedInterests = item.interests
+      .filter((value) => answers.interests.includes(value))
+      .map((value) => interestNames[value]);
+    const matchedSubjects = item.subjects
+      .filter((value) => answers.subjects.includes(value))
+      .map((value) => subjectNames[value]);
+    const matchedTasks = item.tasks
+      .filter((value) => answers.tasks.includes(value))
+      .map((value) => taskNames[value]);
+    const matchedStyles = item.workstyles
+      .filter((value) => answers.workstyles.includes(value))
+      .map((value) => workstyleNames[value]);
+
+    if (matchedInterests.length) reasons.push(`Интересы: ${matchedInterests.join(', ')}`);
+    if (matchedSubjects.length) reasons.push(`Предметы: ${matchedSubjects.join(', ')}`);
+    if (matchedTasks.length) reasons.push(`Задачи: ${matchedTasks.join(', ')}`);
+    if (matchedStyles.length) reasons.push(`Формат: ${matchedStyles.join(', ')}`);
+    if (clarification && item.tasks.includes(clarification.task)) {
+      reasons.push(`Уточнение: подходит задача «${taskNames[clarification.task]}»`);
+    }
+    if (clarification && item.workstyles.includes(clarification.workstyle)) {
+      reasons.push(`Уточнение: подходит формат «${workstyleNames[clarification.workstyle]}»`);
+    }
 
     return `
       <article class="result-card">
@@ -183,7 +243,12 @@ function renderResults(matches, selectedSubjects) {
         </div>
         <h3>${item.name}</h3>
         <p>${item.description}</p>
-        <div class="result-subjects">${matchedLabels.length ? `Совпали предметы: ${matchedLabels.join(', ')}` : 'Есть совпадение по интересам и задачам'}</div>
+        <div class="result-explanation">
+          <strong>Почему подходит:</strong>
+          <ul>${reasons.length
+            ? reasons.map((reason) => `<li>${reason}</li>`).join('')
+            : '<li>Профессия попала в подбор по общему сочетанию твоих ответов.</li>'}</ul>
+        </div>
       </article>`;
   }).join('');
 }
@@ -210,7 +275,7 @@ form.addEventListener('submit', (event) => {
   }
 
   const answers = {
-    interests: getSelected('interests'),
+    interests: [...new Set([...getSelected('interests'), ...getSelected('strengths')])],
     subjects: getSelected('subjects'),
     tasks: getSelected('tasks'),
     workstyles: getSelected('workstyle'),
@@ -221,10 +286,33 @@ form.addEventListener('submit', (event) => {
     return;
   }
 
-  renderResults(rankProfessions(answers), answers.subjects);
+  baseAnswers = answers;
+  renderResults(rankProfessions(baseAnswers), baseAnswers);
+  form.hidden = true;
   results.hidden = false;
-  progressLabel.textContent = 'Готово!';
+  clarificationForm.hidden = false;
+  resultsTitle.textContent = 'Предварительно тебе могут подойти';
+  resultsDescription.textContent = 'Ответь ещё на два коротких вопроса — и мы уточним подбор.';
+  progressLabel.textContent = 'Уточняем подбор';
   progressFill.style.width = '100%';
+  results.scrollIntoView({ behavior: 'smooth', block: 'start' });
+});
+
+clarificationForm.addEventListener('submit', (event) => {
+  event.preventDefault();
+  if (!baseAnswers || !clarificationForm.reportValidity()) return;
+
+  const clarificationData = new FormData(clarificationForm);
+  const clarification = {
+    task: clarificationData.get('clarify-task'),
+    workstyle: clarificationData.get('clarify-style'),
+  };
+
+  renderResults(rankProfessions(baseAnswers, clarification), baseAnswers, clarification);
+  clarificationForm.hidden = true;
+  resultsTitle.textContent = 'Вот какие профессии могут подойти';
+  resultsDescription.textContent = 'Уточнили подбор с учётом твоих предпочтений по задачам и формату работы.';
+  progressLabel.textContent = 'Готово!';
   results.scrollIntoView({ behavior: 'smooth', block: 'start' });
 });
 
@@ -238,6 +326,11 @@ backButton.addEventListener('click', () => {
 
 document.querySelector('#restart-button').addEventListener('click', () => {
   results.hidden = true;
+  form.reset();
+  form.hidden = false;
+  clarificationForm.reset();
+  clarificationForm.hidden = true;
+  baseAnswers = null;
   activeStep = 0;
   showStep();
   document.querySelector('#quiz').scrollIntoView({ behavior: 'smooth', block: 'start' });
